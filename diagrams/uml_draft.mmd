@@ -1,0 +1,48 @@
+classDiagram
+    %% PawPal+ design draft — four connecting classes.
+    %% Owner holds the constraints, Pet groups tasks, CareTask knows its own
+    %% cost/importance, and DailyPlan is the only class that schedules.
+    %% DailyPlan.entries holds (start_time, CareTask) pairs; promote that to a
+    %% small ScheduledTask class if the pair starts needing behavior of its own.
+
+    class Owner {
+        +str name
+        +int available_minutes
+        +str day_start
+        +list~Pet~ pets
+        +add_pet(pet Pet) None
+        +all_tasks() list~CareTask~
+    }
+
+    class Pet {
+        +str name
+        +str species
+        +str breed
+        +list~CareTask~ tasks
+        +add_task(task CareTask) None
+        +remove_task(title str) bool
+    }
+
+    class CareTask {
+        +str title
+        +int duration_minutes
+        +str priority
+        +bool recurring
+        +priority_score() int
+        +fits_in(minutes_left int) bool
+    }
+
+    class DailyPlan {
+        +Owner owner
+        +str date
+        +list entries
+        +list~CareTask~ skipped
+        +build() list
+        +total_minutes() int
+        +explain() str
+    }
+
+    Owner "1" *-- "1..*" Pet : owns
+    Pet "1" *-- "0..*" CareTask : needs
+    DailyPlan "1" --> "1" Owner : plans for
+    DailyPlan "1" o-- "0..*" CareTask : schedules / skips

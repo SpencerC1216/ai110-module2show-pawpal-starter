@@ -6,6 +6,7 @@
 
 - Briefly describe your initial UML design.
 - What classes did you include, and what responsibilities did you assign to each?
+My initial UML design includes the 4 classes of DailyPlan, Owner, Pet and CareTask. With the DailyPlan we can see the cost and effort of each task. Pet is  
 
 **b. Design changes**
 

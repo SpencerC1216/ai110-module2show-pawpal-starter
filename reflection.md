@@ -5,8 +5,13 @@
 **a. Initial design**
 
 - Briefly describe your initial UML design.
+
+
+
+
 - What classes did you include, and what responsibilities did you assign to each?
-My initial UML design includes the 4 classes of DailyPlan, Owner, Pet and CareTask. With the DailyPlan we can see the cost and effort of each task. Pet is  
+
+My initial UML design includes the 4 classes of DailyPlan, Owner, Pet and CareTask. With the DailyPlan we can see the cost and effort of each task. Pet stores the pet's name, species and breed, and list of tasks. Care Task uses duration as the cost and has a prority score to sort tasks. DailyPlan takes the Owner and a day for a schedule. It sorts by priority and tasks can be skipped if it can't be scheduled in 
 
 **b. Design changes**
 
@@ -21,7 +26,7 @@ My initial UML design includes the 4 classes of DailyPlan, Owner, Pet and CareTa
 
 - What constraints does your scheduler consider (for example: time, priority, preferences)?
 - How did you decide which constraints mattered most?
-
+=
 **b. Tradeoffs**
 
 - Describe one tradeoff your scheduler makes.
@@ -34,6 +39,8 @@ My initial UML design includes the 4 classes of DailyPlan, Owner, Pet and CareTa
 **a. How you used AI**
 
 - How did you use AI tools during this project (for example: design brainstorming, debugging, refactoring)?
+
+For the deign brainstorming with the UML diagram. Wasn;t very sure on what to include or hwo to fromat it but Claude gave some help on what is should look like
 - What kinds of prompts or questions were most helpful?
 
 **b. Judgment and verification**
